@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajay S - Mechanical Engineering Portfolio</title>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Animate.css for additional animations -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <style>
+      /* ===== RESET & VARIABLES ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #0f172a;
+        --secondary: #3b82f6;
+        --accent: #10b981;
+        --light-bg: #f8fafc;
+        --dark-bg: #020617;
+        --light-text: #1e293b;
+        --dark-text: #f1f5f9;
+        --card-light: rgba(255, 255, 255, 0.9);
+        --card-dark: rgba(15, 23, 42, 0.9);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        --gradient-primary: linear-gradient(
+          135deg,
+          var(--secondary),
+          var(--accent)
+        );
+        --gradient-dark: linear-gradient(135deg, #1e293b, #0f172a);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--light-bg);
+        color: var(--light-text);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      body.dark-mode {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+      }
+
+      /* ===== CUSTOM SCROLLBAR ===== */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+        border-radius: 10px;
+      }
+
+      .dark-mode ::-webkit-scrollbar-track {
+        background: linear-gradient(180deg, #1e293b, #0f172a);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--gradient-primary);
+        border-radius: 10px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--gradient-primary);
+        border: 2px solid transparent;
+      }
+
+      /* ===== UTILITY CLASSES ===== */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+      }
+
+      .section {
+        padding: 120px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--secondary),
+          transparent
+        );
+      }
+
+      .section-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 3rem;
+        position: relative;
+        display: inline-block;
+        font-family: "Space Grotesk", sans-serif;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% 200%;
+        animation: gradientFlow 5s ease infinite;
+      }
+
+      @keyframes gradientFlow {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .section-title::before {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--secondary);
+        opacity: 0.1;
+        z-index: -1;
+        transform: translate(5px, 5px);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 100px;
+        height: 4px;
+        background: var(--gradient-primary);
+        border-radius: 2px;
+        transition: width 0.5s ease;
+      }
+
+      .section-title:hover::after {
+        width: 150px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        letter-spacing: 0.5px;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+        z-index: -1;
+      }
+
+      .btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .btn-primary {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        position: relative;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--secondary);
+        color: var(--secondary);
+        position: relative;
+      }
+
+      .btn-outline::before {
+        background: var(--gradient-primary);
+      }
+
+      .btn-outline:hover {
+        color: white;
+        border-color: transparent;
+      }
+
+      /* ===== 3D BACKGROUND EFFECT ===== */
+      .bg-3d {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+
+      .bg-3d span {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: var(--secondary);
+        border-radius: 50%;
+        animation: particleFloat 20s linear infinite;
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(50vh) scale(1);
+        }
+        100% {
+          transform: translateY(-100vh) scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* ===== NAVIGATION ===== */
+      .navbar {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 1200px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 50px;
+        padding: 1rem 2rem;
+        z-index: 1000;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: navSlideDown 0.8s ease;
+      }
+
+      @keyframes navSlideDown {
+        from {
+          transform: translate(-50%, -100%);
+          opacity: 0;
+        }
+        to {
+          transform: translate(-50%, 0);
+          opacity: 1;
+        }
+      }
+
+      .dark-mode .navbar {
+        background: rgba(2, 6, 23, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: 800;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: "Space Grotesk", sans-serif;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .logo::after {
+        content: "🔧";
+        position: absolute;
+        top: -10px;
+        right: -20px;
+        font-size: 1rem;
+        animation: wrench 2s ease infinite;
+      }
+
+      @keyframes wrench {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(20deg);
+        }
+        75% {
+          transform: rotate(-20deg);
+        }
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu li {
+        position: relative;
+      }
+
+      .nav-menu a {
+        color: var(--light-text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .dark-mode .nav-menu a {
+        color: var(--dark-text);
+      }
+
+      .nav-menu a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+      }
+
+      .nav-menu a:hover::before {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .nav-menu a.active {
+        color: var(--secondary);
+      }
+
+      .nav-menu a.active::before {
+        transform: scaleX(1);
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .dark-mode-toggle {
+        background: none;
+        border: none;
+        color: var(--light-text);
+        font-size: 1.2rem;
+        cursor: pointer;
+        margin-left: 1rem;
+        transition: var(--transition);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(59, 130, 246, 0.1);
+      }
+
+      .dark-mode-toggle:hover {
+        background: var(--gradient-primary);
+        color: white;
+        transform: rotate(360deg);
+      }
+
+      /* ===== HERO SECTION ===== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 120px; /* adds space below navbar */
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.1) 0%,
+          transparent 70%
+        );
+        animation: rotate 20s linear infinite;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -50%;
+        left: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(16, 185, 129, 0.1) 0%,
+          transparent 70%
+        );
+        animation: rotate 25s linear infinite reverse;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-text {
+        animation: slideInLeft 1s ease;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        font-family: "Space Grotesk", sans-serif;
+        position: relative;
+      }
+
+      .hero-title span {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* Removed the underline pseudo-element as requested */
+
+      .hero-subtitle {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .typing-container {
+        display: inline-block;
+        background: rgba(59, 130, 246, 0.1);
+        padding: 5px 15px;
+        border-radius: 30px;
+        border-left: 3px solid var(--secondary);
+      }
+
+      .typing {
+        color: var(--secondary);
+        font-weight: 600;
+        border-right: 2px solid var(--secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        animation: typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+
+      .hero-education {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1),
+          rgba(16, 185, 129, 0.1)
+        );
+        padding: 2rem;
+        border-radius: 20px;
+        margin: 2rem 0;
+        border-left: 4px solid var(--secondary);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        transform: perspective(1000px) rotateX(2deg);
+        transition: transform 0.3s ease;
+      }
+
+      .hero-education:hover {
+        transform: perspective(1000px) rotateX(0deg) translateY(-5px);
+      }
+
+      .hero-education::before {
+        content: "📚";
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        font-size: 4rem;
+        opacity: 0.1;
+        transform: rotate(10deg);
+      }
+
+      .hero-education h3 {
+        font-size: 1.3rem;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-education p {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+
+      .education-badge {
+        display: inline-block;
+        padding: 5px 15px;
+        background: var(--gradient-primary);
+        color: white;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-top: 10px;
+      }
+
+      .hero-image {
+        position: relative;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .geometric-frame {
+        width: 450px;
+        height: 450px;
+        background: var(--gradient-primary);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        animation: morph 8s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .geometric-frame::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        animation: rotate 4s linear infinite;
+      }
+
+      .geometric-frame::after {
+        content: "⚙️🔧";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 8rem;
+        color: rgba(255, 255, 255, 0.2);
+        white-space: nowrap;
+      }
+
+      .floating-badges {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .badge-item {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--secondary);
+        box-shadow: var(--shadow);
+        animation: badgeFloat 3s ease-in-out infinite;
+      }
+
+      .badge-item:nth-child(1) {
+        top: 20px;
+        right: 20px;
+        animation-delay: 0s;
+      }
+
+      .badge-item:nth-child(2) {
+        bottom: 40px;
+        left: 0;
+        animation-delay: 0.5s;
+      }
+
+      .badge-item:nth-child(3) {
+        top: 50%;
+        right: -20px;
+        animation-delay: 1s;
+      }
+
+      @keyframes badgeFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(10deg);
+        }
+      }
+
+      /* ===== SKILLS SECTION (no progress bars) ===== */
+      .skills {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.05),
+          rgba(16, 185, 129, 0.05)
+        );
+        position: relative;
+      }
+
+      .skills::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M50 15 L61 39 L87 39 L65 57 L71 82 L50 68 L29 82 L35 57 L13 39 L39 39 Z" fill="%233b82f6"/></svg>');
+        background-size: 50px;
+        animation: moveBackground 20s linear infinite;
+      }
+
+      @keyframes moveBackground {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 100px 100px;
+        }
+      }
+
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .skill-category {
+        background: var(--card-light);
+        backdrop-filter: blur(10px);
+        padding: 2.5rem;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .dark-mode .skill-category {
+        background: var(--card-dark);
+      }
+
+      .skill-category:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .skill-category::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transition: transform 0.5s ease;
+        transform-origin: left;
+      }
+
+      .skill-category:hover::before {
+        transform: scaleX(1);
+      }
+
+      .skill-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+        animation: iconPulse 2s ease infinite;
+      }
+
+      @keyframes iconPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .skill-category h3 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .skill-item {
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+
+      .skill-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .skill-header span:first-child {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Progress bars removed entirely */
+
+      /* ===== PROJECTS SECTION ===== */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+      }
+
+      .project-card {
+        background: var(--card-light);
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition-slow);
+        position: relative;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        perspective: 1000px;
+      }
+
+      .dark-mode .project-card {
+        background: var(--card-dark);
+      }
+
+      .project-card:hover {
+        transform: translateY(-15px) rotateY(5deg);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .project-image {
+        height: 250px;
+        background: var(--gradient-primary);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 4rem;
+        overflow: hidden;
+      }
+
+      .project-image::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        animation: rotate 10s linear infinite;
+      }
+
+      .project-image i {
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+        animation: iconFloat 3s ease-in-out infinite;
+      }
+
+      @keyframes iconFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(5deg);
+        }
+      }
+
+      .project-content {
+        padding: 2rem;
+        position: relative;
+      }
+
+      .project-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin: 1.5rem 0;
+      }
+
+      .tech-tag {
+        padding: 0.4rem 1rem;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1),
+          rgba(16, 185, 129, 0.1)
+        );
+        border-radius: 50px;
+        font-size: 0.9rem;
+        color: var(--secondary);
+        font-weight: 500;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .tech-tag:hover {
+        background: var(--gradient-primary);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .project-stats {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .stat-item i {
+        color: var(--secondary);
+      }
+
+      /* ===== EDUCATION SECTION ===== */
+      .education-timeline {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 0;
+      }
+
+      .education-timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: var(--gradient-primary);
+        border-radius: 2px;
+        animation: timelineHeight 1.5s ease;
+      }
+
+      @keyframes timelineHeight {
+        from {
+          height: 0;
+        }
+        to {
+          height: 100%;
+        }
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 4rem;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      .timeline-item:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .timeline-item:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 24px;
+        background: var(--gradient-primary);
+        border: 4px solid var(--light-bg);
+        border-radius: 50%;
+        z-index: 2;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        animation: pulse 2s infinite;
+      }
+
+      .dark-mode .timeline-dot {
+        border-color: var(--dark-bg);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.1);
+        }
+      }
+
+      .timeline-content {
+        position: relative;
+        width: calc(50% - 50px);
+        padding: 2rem;
+        background: var(--card-light);
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .dark-mode .timeline-content {
+        background: var(--card-dark);
+      }
+
+      .timeline-content:hover {
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        left: 0;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        left: calc(50% + 50px);
+      }
+
+      .timeline-content::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        width: 30px;
+        height: 2px;
+        background: var(--gradient-primary);
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content::before {
+        right: -30px;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content::before {
+        left: -30px;
+      }
+
+      .education-date {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: var(--gradient-primary);
+        color: white;
+        border-radius: 50px;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      }
+
+      .course-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+      }
+
+      .course-item {
+        padding: 0.5rem 1rem;
+        background: rgba(59, 130, 246, 0.1);
+        border-radius: 20px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .course-item i {
+        color: var(--secondary);
+        font-size: 0.8rem;
+      }
+
+      /* ===== ACHIEVEMENTS SECTION ===== */
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .achievement-card {
+        background: var(--card-light);
+        padding: 2.5rem;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        transition: var(--transition-slow);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transform-style: preserve-3d;
+      }
+
+      .dark-mode .achievement-card {
+        background: var(--card-dark);
+      }
+
+      .achievement-card:hover {
+        transform: translateY(-10px) rotateX(5deg);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .achievement-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          transparent,
+          rgba(59, 130, 246, 0.1),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+      }
+
+      .achievement-card:hover::before {
+        transform: translateX(100%);
+      }
+
+      .achievement-icon {
+        font-size: 3rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+        animation: bounce 2s ease infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .achievement-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .achievement-date {
+        display: inline-block;
+        padding: 0.3rem 1rem;
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--accent);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+      }
+
+      .achievement-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        animation: rotate 10s linear infinite;
+      }
+
+      /* ===== CONTACT SECTION (professional, no form) ===== */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        position: relative;
+      }
+
+      .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .contact-card {
+        background: var(--card-light);
+        padding: 2rem;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .dark-mode .contact-card {
+        background: var(--card-dark);
+      }
+
+      .contact-card:hover {
+        transform: translateX(15px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .contact-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1),
+          rgba(16, 185, 129, 0.1)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--secondary);
+        font-size: 1.8rem;
+        transition: var(--transition);
+      }
+
+      .contact-card:hover .contact-icon {
+        transform: scale(1.1) rotate(360deg);
+        background: var(--gradient-primary);
+        color: white;
+      }
+
+      .contact-details h3 {
+        font-size: 1.1rem;
+        color: var(--secondary);
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+      }
+
+      .contact-details p {
+        font-weight: 500;
+        font-size: 1.1rem;
+      }
+
+      .contact-details a {
+        color: inherit;
+        text-decoration: none;
+        position: relative;
+      }
+
+      .contact-details a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+
+      .contact-details a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .map-container {
+        margin-top: 0;
+        height: 250px;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        border: 2px solid rgba(59, 130, 246, 0.2);
+        animation: mapPulse 3s ease infinite;
+      }
+
+      @keyframes mapPulse {
+        0%,
+        100% {
+          border-color: rgba(59, 130, 246, 0.2);
+        }
+        50% {
+          border-color: rgba(59, 130, 246, 0.5);
+        }
+      }
+
+      .map-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1),
+          rgba(16, 185, 129, 0.1)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 1rem;
+        color: var(--secondary);
+        backdrop-filter: blur(5px);
+      }
+
+      /* ===== FOOTER ===== */
+      .footer {
+        background: var(--gradient-dark);
+        color: white;
+        padding: 4rem 0 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 1px,
+          transparent 1px
+        );
+        background-size: 50px 50px;
+        animation: moveDots 20s linear infinite;
+      }
+
+      @keyframes moveDots {
+        from {
+          transform: translate(0, 0);
+        }
+        to {
+          transform: translate(50px, 50px);
+        }
+      }
+
+      .footer-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+
+      .footer-logo {
+        font-size: 2rem;
+        font-weight: 800;
+        font-family: "Space Grotesk", sans-serif;
+        margin-bottom: 1rem;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .footer-social a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-social a:hover {
+        background: var(--secondary);
+        transform: translateY(-5px) rotate(360deg);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===== CHATBOT - CHATGPT STYLE ===== */
+      .chatbot-widget {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+        font-family: "Inter", sans-serif;
+      }
+
+      .chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: pulse 2s infinite;
+      }
+
+      .chatbot-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+      }
+
+      .chatbot-container {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 380px;
+        height: 550px;
+        background: var(--card-light);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transform: scale(0);
+        transform-origin: bottom right;
+        transition: transform 0.3s ease;
+      }
+
+      .dark-mode .chatbot-container {
+        background: var(--card-dark);
+        border-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .chatbot-container.open {
+        transform: scale(1);
+      }
+
+      .chatbot-header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .chatbot-header h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .chatbot-header button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+      }
+
+      .chatbot-header button:hover {
+        opacity: 1;
+      }
+
+      .chatbot-messages {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        background: inherit;
+      }
+
+      .message {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        max-width: 100%;
+      }
+
+      .message.user {
+        flex-direction: row-reverse;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .message.bot .avatar {
+        background: var(--gradient-primary);
+        color: white;
+      }
+
+      .message.user .avatar {
+        background: var(--accent);
+        color: white;
+      }
+
+      .bubble {
+        max-width: 80%;
+        padding: 0.8rem 1.2rem;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        word-wrap: break-word;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .message.bot .bubble {
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--light-text);
+        border-bottom-left-radius: 4px;
+      }
+
+      .dark-mode .message.bot .bubble {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--dark-text);
+      }
+
+      .message.user .bubble {
+        background: var(--gradient-primary);
+        color: white;
+        border-bottom-right-radius: 4px;
+      }
+
+      .chatbot-input {
+        display: flex;
+        padding: 1rem 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        background: inherit;
+        gap: 8px;
+      }
+
+      .chatbot-input input {
+        flex: 1;
+        padding: 0.8rem 1.2rem;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 30px;
+        outline: none;
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.5);
+        color: inherit;
+      }
+
+      .dark-mode .chatbot-input input {
+        background: rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .chatbot-input button {
+        background: var(--gradient-primary);
+        border: none;
+        color: white;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+      }
+
+      .chatbot-input button:hover {
+        transform: scale(1.1);
+      }
+
+      .chatbot-input button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .typing-indicator {
+        display: flex;
+        gap: 4px;
+        padding: 0.8rem 1.2rem;
+        background: rgba(59, 130, 246, 0.1);
+        border-radius: 20px;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+      }
+
+      .typing-indicator span {
+        width: 8px;
+        height: 8px;
+        background: var(--secondary);
+        border-radius: 50%;
+        animation: typingBounce 1.4s infinite ease-in-out;
+      }
+
+      .typing-indicator span:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .typing-indicator span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-indicator span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-8px);
+        }
+      }
+
+      /* ===== RESPONSIVE DESIGN ===== */
+      @media (max-width: 968px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-subtitle {
+          justify-content: center;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+        }
+
+        .social-links {
+          justify-content: center;
+        }
+
+        .hero-image {
+          grid-row: 1;
+        }
+
+        .geometric-frame {
+          width: 350px;
+          height: 350px;
+          margin: 0 auto;
+        }
+
+        .education-timeline::before {
+          left: 30px;
+        }
+
+        .timeline-dot {
+          left: 30px;
+        }
+
+        .timeline-content {
+          width: calc(100% - 80px);
+          left: 80px !important;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before,
+        .timeline-item:nth-child(even) .timeline-content::before {
+          display: none;
+        }
+
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .section {
+          padding: 80px 0;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .nav-menu {
+          position: fixed;
+          top: 80px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 80px);
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          transition: 0.3s;
+          gap: 2rem;
+        }
+
+        .dark-mode .nav-menu {
+          background: rgba(2, 6, 23, 0.95);
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .nav-menu a {
+          font-size: 1.2rem;
+        }
+
+        .hero-title {
+          font-size: 3rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.4rem;
+          flex-direction: column;
+        }
+
+        .typing {
+          white-space: normal;
+          border-right: none;
+        }
+
+        .chatbot-container {
+          width: 320px;
+          height: 500px;
+          right: 0;
+        }
+      }
+
+      /* ===== LOADER ===== */
+      .loader-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--light-bg);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+
+      .dark-mode .loader-wrapper {
+        background: var(--dark-bg);
+      }
+
+      .loader-wrapper.fade-out {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader {
+        width: 80px;
+        height: 80px;
+        border: 4px solid rgba(59, 130, 246, 0.1);
+        border-left-color: var(--secondary);
+        border-right-color: var(--accent);
+        border-radius: 50%;
+        animation: loaderSpin 1s linear infinite;
+      }
+
+      @keyframes loaderSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ===== ANIMATIONS ===== */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .fade-up.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+
+      .fade-in.active {
+        opacity: 1;
+      }
+
+      .scale-in {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .scale-in.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .rotate-in {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .rotate-in.active {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+      }
+
+      /* ===== TOOLTIP ===== */
+      .tooltip {
+        position: relative;
+      }
+
+      .tooltip:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.5rem 1rem;
+        background: var(--gradient-primary);
+        color: white;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        z-index: 10;
+        animation: tooltipFade 0.3s ease;
+      }
+
+      @keyframes tooltipFade {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+      <div class="loader"></div>
+    </div>
+
+    <!-- 3D Background Particles -->
+    <div class="bg-3d" id="bg3d"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo" data-tooltip="Mechanical Engineer">AJ</div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 0.5rem">
+          <button
+            class="dark-mode-toggle tooltip"
+            id="darkModeToggle"
+            data-tooltip="Toggle Theme"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="dark-mode-toggle tooltip"
+            id="downloadResume"
+            data-tooltip="Download Resume"
+          >
+            <i class="fas fa-download"></i>
+          </button>
+          <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-title">Hi, I'm <span>Ajay S</span></div>
+            <div class="hero-subtitle">
+              <span class="typing-container">
+                <span class="typing" id="typing"></span>
+              </span>
+            </div>
+
+            <div class="hero-education fade-up">
+              <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+              <p>🏛️ Government College of Engineering Tirunelveli</p>
+              <p>🎓 Anna University | 2023 – Present</p>
+              <p>📚 Bachelor of Engineering - Mechanical (3rd Year)</p>
+              <div class="education-badge">CGPA: 8.5/10 (Expected)</div>
+            </div>
+
+            <p
+              class="fade-up"
+              style="margin-bottom: 2rem; font-size: 1.2rem; opacity: 0.9"
+            >
+              Motivated 3rd-year Mechanical Engineering student with strong
+              technical and problem-solving skills, eager to apply academic
+              knowledge to practical projects and gain industry experience.
+            </p>
+
+            <div class="hero-buttons fade-up">
+              <a href="#projects" class="btn btn-primary">
+                <i class="fas fa-eye"></i> View Projects
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <i class="fas fa-paper-plane"></i> Contact Me
+              </a>
+            </div>
+
+            <div class="social-links fade-up">
+              <a href="#" class="tooltip" data-tooltip="LinkedIn"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="tooltip" data-tooltip="GitHub"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a href="#" class="tooltip" data-tooltip="Twitter"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="tooltip" data-tooltip="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <div class="geometric-frame"></div>
+            <div class="floating-badges">
+              <div class="badge-item tooltip" data-tooltip="CAD Expert">
+                <i class="fas fa-cube"></i>
+              </div>
+              <div class="badge-item tooltip" data-tooltip="Python Developer">
+                <i class="fab fa-python"></i>
+              </div>
+              <div class="badge-item tooltip" data-tooltip="Problem Solver">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (no progress bars) -->
+    <section id="skills" class="section skills">
+      <div class="container">
+        <h2 class="section-title" data-text="Technical Skills">
+          Technical Skills
+        </h2>
+        <div class="skills-container">
+          <!-- CAD Skills -->
+          <div class="skill-category scale-in">
+            <div class="skill-icon">
+              <i class="fas fa-cube"></i>
+            </div>
+            <h3>CAD Software</h3>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span
+                  ><i
+                    class="fas fa-check-circle"
+                    style="color: var(--accent)"
+                  ></i>
+                  Computer Aided Design (CAD)</span
+                >
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span><i class="fas fa-cog"></i> Creo Parameters</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Programming Skills -->
+          <div class="skill-category scale-in">
+            <div class="skill-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3>Programming</h3>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span><i class="fab fa-python"></i> Python</span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span><i class="fas fa-calculator"></i> NumPy/SciPy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Technologies -->
+          <div class="skill-category scale-in">
+            <div class="skill-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h3>Web Technologies</h3>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span><i class="fab fa-html5"></i> HTML5</span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span><i class="fab fa-css3-alt"></i> CSS3</span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span><i class="fab fa-js"></i> JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title" data-text="Featured Projects">
+          Featured Projects
+        </h2>
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card rotate-in">
+            <div class="project-image">
+              <i class="fas fa-industry"></i>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">
+                PVC Pipe Manufacturing Process Analysis
+              </h3>
+              <p>
+                Completed internship at SR Plastics (2025) analyzing production
+                processes, quality control, and material handling operations in
+                PVC pipe and bottle manufacturing.
+              </p>
+              <div class="project-tech">
+                <span
+                  class="tech-tag tooltip"
+                  data-tooltip="Manufacturing Process"
+                  >🏭 Manufacturing</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Quality Assurance"
+                  >✅ Quality Control</span
+                >
+                <span
+                  class="tech-tag tooltip"
+                  data-tooltip="Process Optimization"
+                  >📊 Process Analysis</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Material Science"
+                  >🧪 Material Handling</span
+                >
+              </div>
+              <div class="project-stats">
+                <div class="stat-item tooltip" data-tooltip="Project Duration">
+                  <i class="far fa-calendar-alt"></i> 2025
+                </div>
+                <div class="stat-item tooltip" data-tooltip="Project Type">
+                  <i class="fas fa-briefcase"></i> Internship
+                </div>
+                <div class="stat-item tooltip" data-tooltip="Company">
+                  <i class="fas fa-building"></i> SR Plastics
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card rotate-in">
+            <div class="project-image">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Advanced CAD Design Project</h3>
+              <p>
+                3D modeling of mechanical components using Creo Parameters.
+                Designed complex assemblies with proper tolerances and material
+                specifications for industrial applications.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag tooltip" data-tooltip="CAD Software"
+                  >📐 Creo</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="3D Modeling"
+                  >🔷 3D Modeling</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Assembly Design"
+                  >⚙️ Assembly</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Technical Drawing"
+                  >📏 Detailing</span
+                >
+              </div>
+              <div class="project-stats">
+                <div class="stat-item tooltip" data-tooltip="Project Duration">
+                  <i class="far fa-calendar-alt"></i> 2024
+                </div>
+                <div class="stat-item tooltip" data-tooltip="Complexity">
+                  <i class="fas fa-star"></i> Advanced
+                </div>
+                <div class="stat-item tooltip" data-tooltip="Parts Created">
+                  <i class="fas fa-cubes"></i> 50+ Parts
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card rotate-in">
+            <div class="project-image">
+              <i class="fas fa-calculator"></i>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Python for Mechanical Calculations</h3>
+              <p>
+                Developed Python scripts for thermal analysis and mechanical
+                calculations, automating complex engineering computations and
+                creating interactive simulation tools.
+              </p>
+              <div class="project-tech">
+                <span
+                  class="tech-tag tooltip"
+                  data-tooltip="Programming Language"
+                  >🐍 Python</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Thermal Analysis"
+                  >🔥 Thermal</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Automation"
+                  >⚡ Automation</span
+                >
+                <span class="tech-tag tooltip" data-tooltip="Data Visualization"
+                  >📈 Matplotlib</span
+                >
+              </div>
+              <div class="project-stats">
+                <div class="stat-item tooltip" data-tooltip="Lines of Code">
+                  <i class="fas fa-code"></i> 2000+ LOC
+                </div>
+                <div class="stat-item tooltip" data-tooltip="Applications">
+                  <i class="fas fa-chart-line"></i> 5+ Scripts
+                </div>
+                <div class="stat-item tooltip" data-tooltip="Accuracy">
+                  <i class="fas fa-percent"></i> 95% Accurate
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title" data-text="Education Timeline">
+          Education Timeline
+        </h2>
+        <div class="education-timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="education-date"
+                ><i class="far fa-calendar-alt"></i> 2023 - Present</span
+              >
+              <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem">
+                Bachelor of Engineering
+              </h3>
+              <h4
+                style="
+                  color: var(--secondary);
+                  font-size: 1.2rem;
+                  margin-bottom: 1rem;
+                "
+              >
+                Mechanical Engineering
+              </h4>
+              <p>
+                <i
+                  class="fas fa-university"
+                  style="color: var(--secondary)"
+                ></i>
+                <strong>Government College of Engineering Tirunelveli</strong>
+              </p>
+              <p>
+                <i class="fas fa-school" style="color: var(--accent)"></i> Anna
+                University
+              </p>
+              <p>
+                <i class="fas fa-user-graduate"></i> 3rd Year | CGPA: 8.5/10
+                (Expected)
+              </p>
+
+              <div style="margin-top: 1.5rem">
+                <strong style="color: var(--secondary)"
+                  >📚 Relevant Coursework:</strong
+                >
+                <div class="course-list">
+                  <div class="course-item">
+                    <i class="fas fa-fire"></i> Thermodynamics
+                  </div>
+                  <div class="course-item">
+                    <i class="fas fa-water"></i> Fluid Mechanics
+                  </div>
+                  <div class="course-item"><i class="fas fa-cube"></i> CAD</div>
+                  <div class="course-item">
+                    <i class="fas fa-industry"></i> Manufacturing
+                  </div>
+                  <div class="course-item">
+                    <i class="fas fa-cog"></i> Dynamics
+                  </div>
+                  <div class="course-item">
+                    <i class="fas fa-calculator"></i> Mathematics
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="education-date"
+                ><i class="far fa-calendar-alt"></i> 2025</span
+              >
+              <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem">
+                Industrial Training
+              </h3>
+              <h4
+                style="
+                  color: var(--secondary);
+                  font-size: 1.2rem;
+                  margin-bottom: 1rem;
+                "
+              >
+                SR Plastics
+              </h4>
+              <p>
+                <i class="fas fa-industry"></i> PVC Pipe and Bottle
+                Manufacturing
+              </p>
+              <p>
+                <i class="fas fa-check-circle" style="color: var(--accent)"></i>
+                Production Processes
+              </p>
+              <p><i class="fas fa-clipboard-check"></i> Quality Control</p>
+              <p><i class="fas fa-boxes"></i> Material Handling Operations</p>
+
+              <div
+                style="
+                  margin-top: 1.5rem;
+                  background: rgba(59, 130, 246, 0.1);
+                  padding: 1rem;
+                  border-radius: 15px;
+                "
+              >
+                <strong>🏆 Key Learning:</strong>
+                <p style="margin-top: 0.5rem">
+                  Hands-on experience in industrial manufacturing processes and
+                  quality assurance protocols.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2 class="section-title" data-text="Achievements & Recognition">
+          Achievements & Recognition
+        </h2>
+        <div class="achievements-grid">
+          <!-- Achievement 1 -->
+          <div class="achievement-card fade-up">
+            <div class="achievement-badge">🏆</div>
+            <div class="achievement-icon">
+              <i class="fas fa-industry"></i>
+            </div>
+            <div class="achievement-title">SR Plastics Internship</div>
+            <div class="achievement-date">
+              <i class="far fa-calendar-alt"></i> 2025
+            </div>
+            <p>
+              Completed intensive internship with hands-on experience in PVC
+              pipe and bottle manufacturing, production processes, and quality
+              control systems.
+            </p>
+            <div style="margin-top: 1rem">
+              <span class="tech-tag">Process Optimization</span>
+              <span class="tech-tag">Quality Assurance</span>
+            </div>
+          </div>
+
+          <!-- Achievement 2 -->
+          <div class="achievement-card fade-up">
+            <div class="achievement-badge">🥈</div>
+            <div class="achievement-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="achievement-title">Technical Symposium 2024</div>
+            <div class="achievement-date">
+              <i class="far fa-calendar-alt"></i> 2024
+            </div>
+            <p>
+              Participated in inter-college technical symposium, securing 2nd
+              place in CAD design competition with innovative mechanical
+              assembly project.
+            </p>
+            <div style="margin-top: 1rem">
+              <span class="tech-tag">CAD Design</span>
+              <span class="tech-tag">Innovation</span>
+            </div>
+          </div>
+
+          <!-- Achievement 3 -->
+          <div class="achievement-card fade-up">
+            <div class="achievement-badge">📜</div>
+            <div class="achievement-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <div class="achievement-title">CAD Design Competition Finalist</div>
+            <div class="achievement-date">
+              <i class="far fa-calendar-alt"></i> 2024
+            </div>
+            <p>
+              Finalist in state-level CAD design competition, showcasing
+              advanced 3D modeling skills using Creo Parameters and innovative
+              design solutions.
+            </p>
+            <div style="margin-top: 1rem">
+              <span class="tech-tag">Creo</span>
+              <span class="tech-tag">3D Modeling</span>
+            </div>
+          </div>
+
+          <!-- Achievement 4 -->
+          <div class="achievement-card fade-up">
+            <div class="achievement-badge">⚙️</div>
+            <div class="achievement-icon">
+              <i class="fas fa-wrench"></i>
+            </div>
+            <div class="achievement-title">
+              Workshop on Advanced Manufacturing
+            </div>
+            <div class="achievement-date">
+              <i class="far fa-calendar-alt"></i> 2024
+            </div>
+            <p>
+              Attended intensive workshop on modern manufacturing techniques,
+              Industry 4.0 technologies, and smart factory automation systems.
+            </p>
+            <div style="margin-top: 1rem">
+              <span class="tech-tag">Industry 4.0</span>
+              <span class="tech-tag">Smart Manufacturing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Professional, no form) -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title" data-text="Get In Touch">Get In Touch</h2>
+        <div class="contact-container">
+          <div class="contact-info">
+            <!-- Email Card -->
+            <div class="contact-card fade-up">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Email</h3>
+                <p>
+                  <a href="mailto:ssajay102005@gmail.com"
+                    >ssajay102005@gmail.com</a
+                  >
+                </p>
+                <small style="opacity: 0.7">Response within 24 hours</small>
+              </div>
+            </div>
+
+            <!-- Location Card -->
+            <div class="contact-card fade-up">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Location</h3>
+                <p>Tirunelveli, Tamil Nadu, India</p>
+                <small style="opacity: 0.7">Open for remote work</small>
+              </div>
+            </div>
+
+            <!-- Map Container -->
+            <div class="map-container fade-up">
+              <div class="map-overlay">
+                <i
+                  class="fas fa-map-marked-alt"
+                  style="font-size: 3rem; margin-bottom: 1rem"
+                ></i>
+                <h3>Tirunelveli, Tamil Nadu</h3>
+                <p>Government College of Engineering</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem">
+                  <span class="tech-tag">📍 8.73° N</span>
+                  <span class="tech-tag">🗺️ 77.70° E</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer (heart removed) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div>
+            <div class="footer-logo">AJAY S</div>
+            <p>
+              Mechanical Engineering Student passionate about innovation and
+              design. Always eager to learn and take on new challenges.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="tooltip" data-tooltip="LinkedIn"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="tooltip" data-tooltip="GitHub"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a href="#" class="tooltip" data-tooltip="Twitter"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="tooltip" data-tooltip="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h3 style="color: var(--secondary); margin-bottom: 1rem">
+              Quick Links
+            </h3>
+            <ul style="list-style: none">
+              <li style="margin-bottom: 0.5rem">
+                <a href="#home" style="color: white; text-decoration: none"
+                  >🏠 Home</a
+                >
+              </li>
+              <li style="margin-bottom: 0.5rem">
+                <a href="#skills" style="color: white; text-decoration: none"
+                  >⚙️ Skills</a
+                >
+              </li>
+              <li style="margin-bottom: 0.5rem">
+                <a href="#projects" style="color: white; text-decoration: none"
+                  >📁 Projects</a
+                >
+              </li>
+              <li style="margin-bottom: 0.5rem">
+                <a href="#contact" style="color: white; text-decoration: none"
+                  >📞 Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="color: var(--secondary); margin-bottom: 1rem">
+              Newsletter
+            </h3>
+            <p>Subscribe for updates on my projects and achievements.</p>
+            <div style="display: flex; margin-top: 1rem">
+              <input
+                type="email"
+                placeholder="Email"
+                style="
+                  padding: 0.8rem;
+                  border: none;
+                  border-radius: 50px 0 0 50px;
+                  width: 70%;
+                "
+              />
+              <button
+                style="
+                  padding: 0.8rem 1.5rem;
+                  background: var(--secondary);
+                  border: none;
+                  border-radius: 0 50px 50px 0;
+                  color: white;
+                  cursor: pointer;
+                "
+              >
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Ajay S. All rights reserved. | Mechanical Engineering
+            Portfolio
+          </p>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7">
+            📍 Tirunelveli, Tamil Nadu | ✉️ ssajay102005@gmail.com
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+      <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment"></i>
+      </button>
+      <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+          <h3><i class="fas fa-robot"></i> Assistant</h3>
+          <button id="chatbotClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-input">
+          <input
+            type="text"
+            id="chatbotInput"
+            placeholder="Ask me anything..."
+          />
+          <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Loader
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").classList.add("fade-out");
+        }, 1000);
+      });
+
+      // Mobile Menu Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navMenu = document.getElementById("navMenu");
+
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        menuToggle.innerHTML = navMenu.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Close menu when clicking a link
+      document.querySelectorAll(".nav-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+
+      // Dark Mode Toggle
+      const darkModeToggle = document.getElementById("darkModeToggle");
+      const body = document.body;
+
+      darkModeToggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        const icon = darkModeToggle.querySelector("i");
+        if (body.classList.contains("dark-mode")) {
+          icon.classList.remove("fa-moon");
+          icon.classList.add("fa-sun");
+        } else {
+          icon.classList.remove("fa-sun");
+          icon.classList.add("fa-moon");
+        }
+      });
+
+      // Download Resume
+      document
+        .getElementById("downloadResume")
+        .addEventListener("click", () => {
+          alert("Resume download started! (Demo - PDF would download here)");
+          // In real implementation: window.open('resume.pdf');
+        });
+
+      // Typing Animation
+      const typingElement = document.getElementById("typing");
+      const texts = [
+        "Mechanical Engineering Student",
+        "CAD Designer",
+        "Problem Solver",
+        "Innovator",
+        "3D Modeling Expert",
+        "Python Developer",
+      ];
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let isWaiting = false;
+
+      function typeEffect() {
+        if (isWaiting) return;
+
+        const currentText = texts[textIndex];
+
+        if (isDeleting) {
+          typingElement.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typingElement.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+          isWaiting = true;
+          setTimeout(() => {
+            isDeleting = true;
+            isWaiting = false;
+          }, 2000);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+          isWaiting = true;
+          setTimeout(() => {
+            isWaiting = false;
+          }, 500);
+        }
+
+        setTimeout(typeEffect, isDeleting ? 50 : 100);
+      }
+
+      // Start typing animation
+      setTimeout(typeEffect, 1000);
+
+      // Intersection Observer for fade animations
+      const fadeElements = document.querySelectorAll(
+        ".fade-up, .fade-in, .scale-in, .rotate-in"
+      );
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      );
+
+      fadeElements.forEach((element) => {
+        observer.observe(element);
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+
+            // Update active link
+            document.querySelectorAll(".nav-menu a").forEach((link) => {
+              link.classList.remove("active");
+            });
+            this.classList.add("active");
+          }
+        });
+      });
+
+      // Active navigation highlight on scroll
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".nav-menu a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          if (scrollY >= sectionTop - 300) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href").slice(1) === current) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Create 3D background particles
+      const bg3d = document.getElementById("bg3d");
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement("span");
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 20 + "s";
+        particle.style.animationDuration = Math.random() * 10 + 20 + "s";
+        bg3d.appendChild(particle);
+      }
+
+      // Parallax effect on mouse move
+      document.addEventListener("mousemove", (e) => {
+        const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+        const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+
+        document
+          .querySelectorAll(".hero-image, .geometric-frame")
+          .forEach((element) => {
+            element.style.transform = `translate(${moveX}px, ${moveY}px)`;
+          });
+      });
+
+      // ===== CHATBOT - REAL-TIME AI ASSISTANT =====
+      const chatToggle = document.getElementById("chatbotToggle");
+      const chatContainer = document.getElementById("chatbotContainer");
+      const chatClose = document.getElementById("chatbotClose");
+      const chatMessages = document.getElementById("chatbotMessages");
+      const chatInput = document.getElementById("chatbotInput");
+      const chatSend = document.getElementById("chatbotSend");
+
+      // ✅ API KEY PROVIDED BY USER
+      const API_KEY =
+        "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";
+      const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+      const MODEL = "llama3-8b-8192";
+
+      // System prompt for a general-purpose AI assistant (includes portfolio info but not limited to it)
+      const SYSTEM = {
+        role: "system",
+        content: `You are a helpful, friendly AI assistant named Assistant. You can answer any general questions, have conversations, and provide information on a wide range of topics. You also have some specific information about Ajay S's mechanical engineering portfolio, but you are not limited to that. Be concise, friendly, and helpful.`,
+      };
+
+      let messages = [SYSTEM];
+
+      let firstOpen = true;
+      chatToggle.addEventListener("click", () => {
+        chatContainer.classList.toggle("open");
+        if (firstOpen && chatContainer.classList.contains("open")) {
+          appendMessage(
+            "bot",
+            "👋 Hi! I'm Assistant. You can ask me anything—about Ajay's portfolio, general knowledge, or just chat!"
+          );
+          firstOpen = false;
+        }
+      });
+
+      chatClose.addEventListener("click", () => {
+        chatContainer.classList.remove("open");
+      });
+
+      function setLoading(loading) {
+        chatSend.disabled = loading;
+        chatInput.disabled = loading;
+      }
+
+      function appendMessage(sender, text) {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", sender);
+        msgDiv.innerHTML = `<div class="avatar"><i class="fas ${
+          sender === "bot" ? "fa-robot" : "fa-user"
+        }"></i></div><div class="bubble">${text}</div>`;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function showTyping() {
+        const indicator = document.createElement("div");
+        indicator.classList.add("typing-indicator");
+        const id = "typing-" + Date.now();
+        indicator.id = id;
+        for (let i = 0; i < 3; i++) {
+          indicator.appendChild(document.createElement("span"));
+        }
+        chatMessages.appendChild(indicator);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return id;
+      }
+
+      function removeTyping(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+
+      async function sendMessage() {
+        const userText = chatInput.value.trim();
+        if (!userText) return;
+
+        appendMessage("user", userText);
+        chatInput.value = "";
+
+        messages.push({ role: "user", content: userText });
+
+        const typingId = showTyping();
+        setLoading(true);
+
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${API_KEY}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              model: MODEL,
+              messages: messages,
+              temperature: 0.7,
+              max_tokens: 500,
+            }),
+          });
+
+          removeTyping(typingId);
+
+          if (!res.ok) {
+            let errorDetail = "";
+            try {
+              const errorData = await res.json();
+              errorDetail =
+                errorData.error?.message || JSON.stringify(errorData);
+            } catch (e) {
+              errorDetail = res.statusText;
+            }
+            throw new Error(`API error (${res.status}): ${errorDetail}`);
+          }
+
+          const data = await res.json();
+          const reply = data.choices[0].message.content;
+          appendMessage("bot", reply);
+          messages.push({ role: "assistant", content: reply });
+        } catch (error) {
+          console.error("Chatbot error:", error);
+          removeTyping(typingId);
+
+          // Show a specific error message without fallback
+          let errorMessage = "Sorry, I'm having trouble connecting right now. ";
+          if (error.message.includes("401")) {
+            errorMessage +=
+              "The API key appears to be invalid. Please check the key.";
+          } else if (error.message.includes("Failed to fetch")) {
+            errorMessage +=
+              "This might be a CORS issue. If you're opening this file locally (file://), please use a local server (like Live Server in VS Code) or deploy to a web server.";
+          } else {
+            errorMessage +=
+              "Please check your internet connection and try again.";
+          }
+          appendMessage("bot", errorMessage);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      chatSend.addEventListener("click", sendMessage);
+      chatInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+    </script>
+  </body>
+</html>
